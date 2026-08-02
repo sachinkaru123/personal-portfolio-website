@@ -3,6 +3,8 @@
 import { motion } from "framer-motion"
 import { HiExternalLink, HiCode, HiEye } from "react-icons/hi"
 import { useState } from "react"
+import Process from "./Process"
+import CaseStudies from "./CaseStudies"
 
 const projects = [
   {
@@ -92,6 +94,12 @@ export default function Projects() {
 
   return (
     <section id="projects" className="py-20 lg:py-32 bg-secondary/5">
+      {/* How I build solutions */}
+      <Process />
+
+      {/* Featured problems & solutions */}
+      <CaseStudies />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div

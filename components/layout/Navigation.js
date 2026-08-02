@@ -9,6 +9,7 @@ import { toggleTheme, toggleMenu, setActiveSection } from "../../redux/slices/ui
 const navItems = [
   { id: "hero", label: "Home" },
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "showcase", label: "Showcase" },
   { id: "contact", label: "Contact" },
@@ -64,7 +65,7 @@ export default function Navigation() {
             className="text-xl font-bold text-primary cursor-pointer"
             onClick={() => scrollToSection("hero")}
           >
-            Portfolio
+            
           </motion.div>
 
           {/* Desktop Navigation */}

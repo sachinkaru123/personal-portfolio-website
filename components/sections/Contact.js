@@ -8,19 +8,19 @@ const contactInfo = [
   {
     icon: HiMail,
     label: "Email",
-    value: "john.doe@example.com",
-    href: "mailto:john.doe@example.com",
+    value: "sachinkaru.tm@gmail.com",
+    href: "mailto:sachinkaru.tm@gmail.com",
   },
   {
     icon: HiPhone,
     label: "Phone",
-    value: "+1 (555) 123-4567",
-    href: "tel:+15551234567",
+    value: "+94 76 390 1594",
+    href: "tel:+94763901594",
   },
   {
     icon: HiLocationMarker,
     label: "Location",
-    value: "San Francisco, CA",
+    value: "Colombo, Sri Lanka",
     href: "#",
   },
 ]

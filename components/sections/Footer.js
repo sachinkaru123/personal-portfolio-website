@@ -65,7 +65,7 @@ export default function Footer() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-xl font-bold text-foreground mb-4">John Doe</h3>
+            <h3 className="text-xl font-bold text-foreground mb-4">Sachin Karunarathna</h3>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6">
               Software Engineer passionate about creating exceptional digital experiences through clean code and
               thoughtful design.
@@ -133,7 +133,7 @@ export default function Footer() {
           className="border-t border-border mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4"
         >
           <p className="text-sm text-muted-foreground flex items-center gap-1">
-            © {currentYear} John Doe. Made with <HiHeart className="w-4 h-4 text-red-500" /> using Next.js & Three.js
+            © {currentYear} Sachin Karunarathna. Made with <HiHeart className="w-4 h-4 text-red-500" /> using Next.js & Three.js
           </p>
           <div className="flex gap-6 text-sm text-muted-foreground">
             <a href="#" className="hover:text-primary transition-colors">

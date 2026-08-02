@@ -39,7 +39,7 @@ function AnimatedSphere({ isPlaying }) {
 }
 
 // Floating particles component
-function FloatingParticles({ count = 50 }) {
+function FloatingParticles({ count = 100 }) {
   const meshRef = useRef()
 
   useFrame((state) => {
@@ -50,10 +50,14 @@ function FloatingParticles({ count = 50 }) {
   })
 
   const particles = Array.from({ length: count }, (_, i) => (
+    <>
     <mesh key={i} position={[(Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10]}>
       <sphereGeometry args={[0.02, 8, 8]} />
+     
       <meshStandardMaterial color="#8b5cf6" emissive="#8b5cf6" emissiveIntensity={0.2} />
+
     </mesh>
+     </>
   ))
 
   return <group ref={meshRef}>{particles}</group>
@@ -82,9 +86,6 @@ export default function ThreeShowcase() {
 
   return (
     <section id="showcase" className="py-20 lg:py-32 relative overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-secondary/5" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left column - Content */}
@@ -187,7 +188,7 @@ export default function ThreeShowcase() {
                   {currentScene === "sphere" ? (
                     <AnimatedSphere isPlaying={isPlaying} />
                   ) : (
-                    <FloatingParticles count={30} />
+                    <FloatingParticles count={100} />
                   )}
 
                   {/* Controls */}
