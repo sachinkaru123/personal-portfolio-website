@@ -165,21 +165,3 @@ NEXT_PUBLIC_GA_ID=your-google-analytics-id
 
 This project is open source and available under the [MIT License](LICENSE).
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-## 📞 Support
-
-If you have any questions or need help customizing the portfolio, feel free to reach out:
-
-- Email: john.doe@example.com
-- LinkedIn: [linkedin.com/in/johndoe](https://linkedin.com/in/johndoe)
-- GitHub: [github.com/johndoe](https://github.com/johndoe)
-
----
-
-**Built with ❤️ using Next.js, Three.js, and modern web technologies.**
