@@ -40,7 +40,9 @@ const socialLinks = [
 const quickLinks = [
   { name: "Home", href: "#hero" },
   { name: "About", href: "#about" },
+    { name: "Experience", href: "#experience" },
   { name: "Projects", href: "#projects" },
+    { name: "Education", href: "#education" },
   { name: "Contact", href: "#contact" },
 ]
 
@@ -117,9 +119,23 @@ export default function Footer() {
           >
             <h4 className="font-semibold text-foreground mb-4">Get In Touch</h4>
             <div className="space-y-2 text-sm text-muted-foreground">
-              <p>San Francisco, CA</p>
-              <p>john.doe@example.com</p>
-              <p>+1 (555) 123-4567</p>
+              <p>Colombo, Sri Lanka</p>
+              <p>
+                <a
+                  href="mailto:sachinkaru.tm@gmail.com"
+                  className="hover:text-primary transition-colors"
+                >
+                  sachinkaru.tm@gmail.com
+                </a>
+              </p>
+              <p>
+                <a
+                  href="tel:+94763901594"
+                  className="hover:text-primary transition-colors"
+                >
+                  +94 (76) 390-1594
+                </a>
+              </p>
             </div>
           </motion.div>
         </div>

@@ -18,7 +18,7 @@ const experiences = [
         type: "Full-time",
         period: formatPeriod("12/01/2025"),
         summary:
-          "Full-stack developer specializing in NestJS & Next.js — building scalable CRM systems, AI-powered features, and WordPress solutions while driving end-to-end architecture, third-party integrations, and deployment.",
+          "Full-stack developer specializing in NestJS & Next.js -building scalable CRM systems, AI-powered features, and WordPress solutions while driving end-to-end architecture, third-party integrations, and deployment.",
         points: [
           "Designed and architected a scalable CRM system from the ground up, implementing a modular architecture using NestJS (backend) and Next.js (frontend) for maintainability and scalability.",
           "Collaborated on server deployment and coordinated with external project management workflows, ensuring smooth cross-team delivery and production readiness.",
@@ -231,7 +231,7 @@ export default function Experience() {
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">Experience</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
-            From internship to architecting enterprise platforms — the roles that shaped how I build software.
+            From internship to architecting enterprise platforms -the roles that shaped how I build software.
           </p>
         </motion.div>
 

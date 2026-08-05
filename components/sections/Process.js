@@ -19,15 +19,15 @@ import {
 
 const phases = [
   {
-    label: "01 — Discover",
+    label: "01 -Discover",
     text: "Every project begins with discovering the real business challenge. I analyze the existing workflow, identify technical and operational bottlenecks, and understand how the current system is being used. I work closely with stakeholders, developers, and end users to ensure the solution addresses real-world needs rather than assumptions.",
   },
   {
-    label: "02 — Design & Validate",
+    label: "02 -Design & Validate",
     text: "Once the problem is fully understood, I design and validate a solution before implementation. This includes evaluating system architecture, identifying potential risks, measuring long-term maintainability, and refining the design until it effectively solves both current and future challenges.",
   },
   {
-    label: "03 — Build & Deliver",
+    label: "03 -Build & Deliver",
     text: "During development, I focus on modern, scalable, and future-proof technologies. Large problems are divided into small, manageable milestones, allowing continuous feedback from clients and stakeholders throughout the development lifecycle. Every completed milestone is reviewed and validated before moving to the next.",
   },
 ]
@@ -139,7 +139,7 @@ export default function Process() {
         </span>
         <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-5">How I Build Solutions</h2>
         <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto text-pretty leading-relaxed">
-          I believe successful software isn&apos;t built by writing code first — it&apos;s built by{" "}
+          I believe successful software isn&apos;t built by writing code first -it&apos;s built by{" "}
           <span className="text-foreground font-semibold">understanding the problem completely.</span>
         </p>
       </motion.div>

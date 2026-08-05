@@ -4,6 +4,7 @@ import ReduxProvider from "../components/providers/ReduxProvider"
 import ThemeProvider from "../components/providers/ThemeProvider"
 import About from "../components/sections/About"
 import Experience from "../components/sections/Experience"
+import Education from "../components/sections/Education"
 import Projects from "../components/sections/Projects"
 import ThreeShowcase from "../components/sections/ThreeShowcase"
 import Contact from "../components/sections/Contact"
@@ -27,6 +28,7 @@ export default function Home() {
             <Experience />
             <Projects />
             {/* <ThreeShowcase /> */}
+            <Education/>
             <Contact />
           </main>
           <Footer />
