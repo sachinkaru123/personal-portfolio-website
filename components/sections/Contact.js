@@ -1,15 +1,27 @@
 "use client"
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { HiMail, HiPhone, HiLocationMarker, HiPaperAirplane, HiCheck, HiX } from "react-icons/hi"
+import { useMemo, useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
+import {
+  HiMail,
+  HiPhone,
+  HiLocationMarker,
+  HiPaperAirplane,
+  HiClipboardCopy,
+  HiCheck,
+  HiExternalLink,
+} from "react-icons/hi"
+import { FaWhatsapp } from "react-icons/fa"
+
+const WHATSAPP_NUMBER = "94763901594"
+const EMAIL_ADDRESS = "sachinkaru.tm@gmail.com"
 
 const contactInfo = [
   {
     icon: HiMail,
     label: "Email",
-    value: "sachinkaru.tm@gmail.com",
-    href: "mailto:sachinkaru.tm@gmail.com",
+    value: EMAIL_ADDRESS,
+    href: `mailto:${EMAIL_ADDRESS}`,
   },
   {
     icon: HiPhone,
@@ -25,97 +37,104 @@ const contactInfo = [
   },
 ]
 
+const channels = [
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    icon: FaWhatsapp,
+    accent: "#25D366",
+    headline: "Chat on WhatsApp",
+    note: "Fastest route to me. Good for quick questions, scoping calls and same-day replies.",
+    action: "Open WhatsApp",
+  },
+  {
+    id: "email",
+    label: "Email",
+    icon: HiMail,
+    accent: "var(--primary)",
+    headline: "Send an email",
+    note: "Best for detailed briefs, requirements documents and anything with attachments.",
+    action: "Open Email App",
+  },
+]
+
+const topics = [
+  { label: "Project inquiry", subject: "Project inquiry", starter: "I have a project I'd like to build. " },
+  { label: "Job opportunity", subject: "Job opportunity", starter: "I'd like to discuss a role with you. " },
+  { label: "Collaboration", subject: "Collaboration", starter: "I'd like to collaborate on something. " },
+  { label: "Consultation", subject: "Technical consultation", starter: "I need advice on a technical decision. " },
+]
+
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  })
-  const [errors, setErrors] = useState({})
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState(null) // 'success' | 'error' | null
+  const [channel, setChannel] = useState("whatsapp")
+  const [form, setForm] = useState({ name: "", subject: "", message: "" })
+  const [activeTopic, setActiveTopic] = useState(null)
+  const [touched, setTouched] = useState(false)
+  const [copied, setCopied] = useState(false)
 
-  const validateForm = () => {
-    const newErrors = {}
+  const activeChannel = channels.find((item) => item.id === channel)
+  const isEmail = channel === "email"
 
-    // Name validation
-    if (!formData.name.trim()) {
-      newErrors.name = "Name is required"
-    } else if (formData.name.trim().length < 2) {
-      newErrors.name = "Name must be at least 2 characters"
-    }
-
-    // Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!formData.email.trim()) {
-      newErrors.email = "Email is required"
-    } else if (!emailRegex.test(formData.email)) {
-      newErrors.email = "Please enter a valid email address"
-    }
-
-    // Subject validation
-    if (!formData.subject.trim()) {
-      newErrors.subject = "Subject is required"
-    }
-
-    // Message validation
-    if (!formData.message.trim()) {
-      newErrors.message = "Message is required"
-    } else if (formData.message.trim().length < 10) {
-      newErrors.message = "Message must be at least 10 characters"
-    }
-
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
+  const handleChange = (event) => {
+    const { name, value } = event.target
+    setForm((prev) => ({ ...prev, [name]: value }))
   }
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({
+  const applyTopic = (topic) => {
+    const isSameTopic = activeTopic === topic.label
+    setActiveTopic(isSameTopic ? null : topic.label)
+    setForm((prev) => ({
       ...prev,
-      [name]: value,
+      subject: isSameTopic ? "" : topic.subject,
+      message: isSameTopic ? prev.message : prev.message || topic.starter,
     }))
-
-    // Clear error when user starts typing
-    if (errors[name]) {
-      setErrors((prev) => ({
-        ...prev,
-        [name]: "",
-      }))
-    }
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
+  // The composed message is shared by both channels, so switching never loses typing.
+  const composed = useMemo(() => {
+    const name = form.name.trim()
+    const subject = form.subject.trim() || "Portfolio enquiry"
+    const message = form.message.trim()
 
-    if (!validateForm()) {
+    const greeting = name ? `Hi Sachin, this is ${name}.` : "Hi Sachin,"
+    const signature = name ? `\n\n- ${name}` : ""
+
+    return {
+      subject,
+      emailBody: `${greeting}\n\n${message}${signature}`,
+      whatsappText: `${greeting}\n\n*${subject}*\n${message}`,
+    }
+  }, [form])
+
+  const deepLink = isEmail
+    ? `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(composed.subject)}&body=${encodeURIComponent(
+        composed.emailBody,
+      )}`
+    : `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(composed.whatsappText)}`
+
+  const gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_ADDRESS}&su=${encodeURIComponent(
+    composed.subject,
+  )}&body=${encodeURIComponent(composed.emailBody)}`
+
+  const isValid = form.message.trim().length >= 10
+  const preview = isEmail ? composed.emailBody : composed.whatsappText
+
+  const handleSend = (event) => {
+    setTouched(true)
+    if (!isValid) {
+      event.preventDefault()
       return
     }
+    setActiveTopic(null)
+  }
 
-    setIsSubmitting(true)
-    setSubmitStatus(null)
-
+  const handleCopy = async () => {
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      })
-
-      if (response.ok) {
-        setSubmitStatus("success")
-        setFormData({ name: "", email: "", subject: "", message: "" })
-      } else {
-        setSubmitStatus("error")
-      }
+      await navigator.clipboard.writeText(isEmail ? EMAIL_ADDRESS : `+${WHATSAPP_NUMBER}`)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
     } catch (error) {
-      console.error("Error submitting form:", error)
-      setSubmitStatus("error")
-    } finally {
-      setIsSubmitting(false)
+      console.error("Clipboard unavailable:", error)
     }
   }
 
@@ -187,132 +206,226 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* Right column - Contact Form */}
+          {/* Right column - Channel switcher */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
+            className="bg-card border border-border rounded-2xl p-6 sm:p-8"
           >
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Name Field */}
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                  Name *
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  className={`w-full px-4 py-3 bg-background border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors ${
-                    errors.name ? "border-destructive" : "border-border"
-                  }`}
-                  placeholder="Your full name"
-                />
-                {errors.name && <p className="mt-1 text-sm text-destructive">{errors.name}</p>}
-              </div>
+            <h3 className="text-xl font-semibold text-foreground mb-1">Pick how you want to reach me</h3>
+            <p className="text-sm text-muted-foreground mb-6">
+              Write your message below and it opens pre-filled in your app. Nothing is stored on this site.
+            </p>
 
-              {/* Email Field */}
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                  Email *
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  className={`w-full px-4 py-3 bg-background border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors ${
-                    errors.email ? "border-destructive" : "border-border"
-                  }`}
-                  placeholder="your.email@example.com"
-                />
-                {errors.email && <p className="mt-1 text-sm text-destructive">{errors.email}</p>}
-              </div>
+            {/* Channel switcher */}
+            <div
+              role="tablist"
+              aria-label="Contact channel"
+              className="relative grid grid-cols-2 gap-1 p-1 bg-secondary rounded-xl mb-6"
+            >
+              {channels.map((item) => {
+                const isActive = channel === item.id
+                return (
+                  <button
+                    key={item.id}
+                    role="tab"
+                    type="button"
+                    aria-selected={isActive}
+                    onClick={() => setChannel(item.id)}
+                    className={`relative flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm font-medium transition-colors duration-300 ${
+                      isActive ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="contact-channel-pill"
+                        transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                        className="absolute inset-0 rounded-lg bg-primary"
+                      />
+                    )}
+                    <span className="relative flex items-center gap-2">
+                      <item.icon className="w-5 h-5" />
+                      {item.label}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
 
-              {/* Subject Field */}
-              <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-foreground mb-2">
-                  Subject *
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleInputChange}
-                  className={`w-full px-4 py-3 bg-background border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors ${
-                    errors.subject ? "border-destructive" : "border-border"
-                  }`}
-                  placeholder="What's this about?"
-                />
-                {errors.subject && <p className="mt-1 text-sm text-destructive">{errors.subject}</p>}
-              </div>
-
-              {/* Message Field */}
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                  Message *
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={5}
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  className={`w-full px-4 py-3 bg-background border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors resize-none ${
-                    errors.message ? "border-destructive" : "border-border"
-                  }`}
-                  placeholder="Tell me about your project or idea..."
-                />
-                {errors.message && <p className="mt-1 text-sm text-destructive">{errors.message}</p>}
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center gap-2"
+            {/* Channel panel */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={channel}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                className="space-y-5"
               >
-                {isSubmitting ? (
-                  <>
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary-foreground"></div>
-                    Sending...
-                  </>
-                ) : (
-                  <>
+                {/* Channel note */}
+                <div className="flex items-start gap-3 p-4 rounded-xl bg-secondary/60 border border-border">
+                  <span
+                    className="p-2 rounded-lg shrink-0"
+                    style={{ backgroundColor: `color-mix(in oklab, ${activeChannel.accent} 15%, transparent)` }}
+                  >
+                    <activeChannel.icon className="w-5 h-5" style={{ color: activeChannel.accent }} />
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">{activeChannel.headline}</p>
+                    <p className="text-sm text-muted-foreground mt-0.5">{activeChannel.note}</p>
+                  </div>
+                </div>
+
+                {/* Topic shortcuts */}
+                <div>
+                  <p className="text-sm font-medium text-foreground mb-2">What is it about?</p>
+                  <div className="flex flex-wrap gap-2">
+                    {topics.map((topic) => (
+                      <button
+                        key={topic.label}
+                        type="button"
+                        onClick={() => applyTopic(topic)}
+                        aria-pressed={activeTopic === topic.label}
+                        className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                          activeTopic === topic.label
+                            ? "bg-primary text-primary-foreground border-primary"
+                            : "bg-secondary text-secondary-foreground border-border hover:border-primary/50"
+                        }`}
+                      >
+                        {topic.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Fields */}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
+                      Your name
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={form.name}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
+                      placeholder="Jane Perera"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="subject" className="block text-sm font-medium text-foreground mb-2">
+                      Subject
+                    </label>
+                    <input
+                      type="text"
+                      id="subject"
+                      name="subject"
+                      value={form.subject}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
+                      placeholder="Project inquiry"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
+                    Message *
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={4}
+                    value={form.message}
+                    onChange={handleChange}
+                    onBlur={() => setTouched(true)}
+                    className={`w-full px-4 py-3 bg-background border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors resize-none ${
+                      touched && !isValid ? "border-destructive" : "border-border"
+                    }`}
+                    placeholder="Tell me about your project or idea..."
+                  />
+                  {touched && !isValid && (
+                    <p className="mt-1 text-sm text-destructive">Please write at least 10 characters.</p>
+                  )}
+                </div>
+
+                {/* Live preview of what gets pre-filled */}
+                <AnimatePresence initial={false}>
+                  {form.message.trim() && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="rounded-xl border border-dashed border-border bg-secondary/40 p-4">
+                        <p className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-2">
+                          Preview
+                        </p>
+                        {isEmail && (
+                          <p className="text-xs text-muted-foreground mb-2">
+                            To: {EMAIL_ADDRESS} &middot; Subject: {composed.subject}
+                          </p>
+                        )}
+                        <p className="text-sm text-foreground/80 whitespace-pre-wrap leading-relaxed">{preview}</p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Actions */}
+                <div className="space-y-3">
+                  <a
+                    href={isValid ? deepLink : undefined}
+                    onClick={handleSend}
+                    target={isEmail ? "_self" : "_blank"}
+                    rel="noopener noreferrer"
+                    aria-disabled={!isValid}
+                    className={`w-full px-6 py-3 rounded-lg font-medium transition-all duration-300 flex items-center justify-center gap-2 ${
+                      isValid
+                        ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                        : "bg-primary/50 text-primary-foreground/70 cursor-not-allowed"
+                    }`}
+                  >
                     <HiPaperAirplane className="w-4 h-4" />
-                    Send Message
-                  </>
-                )}
-              </button>
+                    {activeChannel.action}
+                  </a>
 
-              {/* Status Messages */}
-              {submitStatus === "success" && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-2 text-green-600 bg-green-50 dark:bg-green-900/20 p-3 rounded-lg"
-                >
-                  <HiCheck className="w-5 h-5" />
-                  <span>Message sent successfully! I'll get back to you soon.</span>
-                </motion.div>
-              )}
+                  <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {copied ? <HiCheck className="w-4 h-4 text-green-500" /> : <HiClipboardCopy className="w-4 h-4" />}
+                      {copied ? "Copied" : isEmail ? "Copy address" : "Copy number"}
+                    </button>
 
-              {submitStatus === "error" && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-2 text-red-600 bg-red-50 dark:bg-red-900/20 p-3 rounded-lg"
-                >
-                  <HiX className="w-5 h-5" />
-                  <span>Failed to send message. Please try again or contact me directly.</span>
-                </motion.div>
-              )}
-            </form>
+                    {isEmail && (
+                      <a
+                        href={isValid ? gmailLink : undefined}
+                        onClick={handleSend}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`flex items-center gap-2 text-sm transition-colors ${
+                          isValid
+                            ? "text-muted-foreground hover:text-foreground"
+                            : "text-muted-foreground/50 cursor-not-allowed"
+                        }`}
+                      >
+                        <HiExternalLink className="w-4 h-4" />
+                        Open in Gmail instead
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </motion.div>
         </div>
       </div>

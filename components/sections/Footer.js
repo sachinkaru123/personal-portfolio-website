@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { motion } from "framer-motion"
 import { HiHeart } from "react-icons/hi"
 import { FaGithub, FaLinkedin, FaTwitter, FaDribbble, FaEnvelope } from "react-icons/fa"
@@ -8,31 +9,21 @@ const socialLinks = [
   {
     name: "GitHub",
     icon: FaGithub,
-    href: "https://github.com/johndoe",
+    href: "https://github.com/sachinkaru123",
     color: "hover:text-gray-400",
   },
   {
     name: "LinkedIn",
     icon: FaLinkedin,
-    href: "https://linkedin.com/in/johndoe",
+    href: "https://www.linkedin.com/in/sachin-karunarathna/",
     color: "hover:text-blue-400",
   },
-  {
-    name: "Twitter",
-    icon: FaTwitter,
-    href: "https://twitter.com/johndoe",
-    color: "hover:text-blue-400",
-  },
-  {
-    name: "Dribbble",
-    icon: FaDribbble,
-    href: "https://dribbble.com/johndoe",
-    color: "hover:text-pink-400",
-  },
+  
+ 
   {
     name: "Email",
     icon: FaEnvelope,
-    href: "mailto:john.doe@example.com",
+    href: "mailto:sachinkaru.tm@gmail.com",
     color: "hover:text-green-400",
   },
 ]
@@ -152,12 +143,12 @@ export default function Footer() {
             © {currentYear} Sachin Karunarathna. Made with <HiHeart className="w-4 h-4 text-red-500" /> using Next.js & Three.js
           </p>
           <div className="flex gap-6 text-sm text-muted-foreground">
-            <a href="#" className="hover:text-primary transition-colors">
+            <Link href="/privacy-policy" className="hover:text-primary transition-colors">
               Privacy Policy
-            </a>
-            <a href="#" className="hover:text-primary transition-colors">
+            </Link>
+            <Link href="/terms-of-service" className="hover:text-primary transition-colors">
               Terms of Service
-            </a>
+            </Link>
           </div>
         </motion.div>
       </div>
