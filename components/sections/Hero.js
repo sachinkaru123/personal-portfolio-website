@@ -153,32 +153,36 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.7 }}
               className="flex flex-col mb-4 sm:flex-row gap-4 justify-center items-center"
             >
-              <motion.button 
+              <motion.a
+                href="#projects"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="group mb relative px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-blue-500/25 flex items-center gap-2"
+                className="group mb relative inline-flex px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-blue-500/25 items-center gap-2"
               >
                 <span>View My Work</span>
                 <HiArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
-              </motion.button>
+              </motion.a>
 
-              <motion.button 
+              <motion.a
+                href="#contact"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="group px-8 py-4 border border-gray-300 hover:border-gray-400 bg-white/60 hover:bg-white/80 text-gray-700 hover:text-gray-900 dark:border-gray-600 dark:hover:border-gray-500 dark:bg-gray-800/50 dark:hover:bg-gray-700/50 dark:text-gray-300 dark:hover:text-white rounded-xl font-semibold transition-all duration-300 backdrop-blur-sm flex items-center gap-2"
+                className="group inline-flex px-8 py-4 border border-gray-300 hover:border-gray-400 bg-white/60 hover:bg-white/80 text-gray-700 hover:text-gray-900 dark:border-gray-600 dark:hover:border-gray-500 dark:bg-gray-800/50 dark:hover:bg-gray-700/50 dark:text-gray-300 dark:hover:text-white rounded-xl font-semibold transition-all duration-300 backdrop-blur-sm items-center gap-2"
               >
                 <HiMail className="w-4 h-4" />
                 <span>Get In Touch</span>
-              </motion.button>
+              </motion.a>
 
-              <motion.button 
+              <motion.a
+                href="/Resume/Sachin_Karunarathna_resume.pdf"
+                download="Sachin_Karunarathna_resume.pdf"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="group px-6 py-4 border border-purple-500/40 hover:border-purple-500/60 bg-purple-500/10 hover:bg-purple-500/20 text-purple-700 hover:text-purple-800 dark:border-purple-500/30 dark:hover:border-purple-400/50 dark:text-purple-400 dark:hover:text-purple-300 rounded-xl font-medium transition-all duration-300 backdrop-blur-sm flex items-center gap-2"
+                className="group inline-flex px-6 py-4 border border-purple-500/40 hover:border-purple-500/60 bg-purple-500/10 hover:bg-purple-500/20 text-purple-700 hover:text-purple-800 dark:border-purple-500/30 dark:hover:border-purple-400/50 dark:text-purple-400 dark:hover:text-purple-300 rounded-xl font-medium transition-all duration-300 backdrop-blur-sm items-center gap-2"
               >
                 <HiDownload className="w-4 h-4" />
                 <span>Resume</span>
-              </motion.button>
+              </motion.a>
             </motion.div>
 
             {/* Professional scroll indicator */}
