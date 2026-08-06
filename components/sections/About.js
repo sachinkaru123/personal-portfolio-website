@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import Image from "next/image"
 import { HiCode, HiLightBulb, HiUsers } from "react-icons/hi"
 
 const skills = [
@@ -87,9 +88,16 @@ export default function About() {
             viewport={{ once: true }}
             className="relative"
           >
-            <div className="aspect-square rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 p-6 flex items-center justify-center relative overflow-hidden">
-              <img src="/sachinkarunarathna.png" alt="Profile" className="w-full h-full object-cover rounded-xl" />
-            </div>
+          <div className="relative mx-auto aspect-square w-56 sm:w-64 md:w-80 lg:w-[28rem] xl:w-[32rem] overflow-hidden rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 p-2 sm:p-4 md:p-6">
+          <Image
+            src="/sachinkarunarathna.png"
+            alt="Sachin Karunarathna"
+            fill
+            sizes="(min-width: 1280px) 32rem, (min-width: 1024px) 28rem, (min-width: 768px) 20rem, (min-width: 640px) 16rem, 14rem"
+            className="rounded-xl object-cover object-center"
+            priority
+          />
+        </div>
 
             {/* Floating elements */}
             <motion.div
