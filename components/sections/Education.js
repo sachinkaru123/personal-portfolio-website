@@ -111,7 +111,7 @@ export default function Education() {
   const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1])
 
   return (
-    <section id="education" className="py-20 lg:py-28">
+    <section id="education" className="py-20 lg:py-28 overflow-x-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -164,10 +164,10 @@ export default function Education() {
 
                 {/* Card */}
                 <motion.div
-                  initial={{ opacity: 0, x: 30 }}
+                  initial={{ opacity: 0, x: 0 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.05, ease: "easeOut" }}
-                  viewport={{ once: true, margin: "-60px" }}
+                  viewport={{ once: true}}
                   className="group relative bg-card border border-border rounded-xl p-5 sm:p-6 overflow-hidden hover:border-primary/40 hover:shadow-lg transition-all duration-300"
                 >
                   {item.highlight && <span className="absolute inset-x-0 top-0 h-0.5 bg-primary/70" />}

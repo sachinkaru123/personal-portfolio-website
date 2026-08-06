@@ -79,27 +79,26 @@ export default function About() {
   return (
     <section id="about" className="py-16 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left column - Image */}
+<div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">          {/* Left column - Image */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="relative"
+            className="relative mx-auto w-full max-w-[16rem] sm:max-w-xs md:max-w-sm lg:max-w-[28rem] xl:max-w-[32rem]"
           >
-          <div className="relative mx-auto aspect-square w-56 sm:w-64 md:w-80 lg:w-[28rem] xl:w-[32rem] overflow-hidden rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 p-2 sm:p-4 md:p-6">
+          <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 p-2 sm:p-4 md:p-6">
           <Image
             src="/sachinkarunarathna.png"
             alt="Sachin Karunarathna"
             fill
-            sizes="(min-width: 1280px) 32rem, (min-width: 1024px) 28rem, (min-width: 768px) 20rem, (min-width: 640px) 16rem, 14rem"
+            sizes="(min-width: 1280px) 32rem, (min-width: 1024px) 28rem, (min-width: 768px) 24rem, (min-width: 640px) 20rem, 16rem"
             className="rounded-xl object-cover object-center"
             priority
           />
         </div>
 
-            {/* Floating elements */}
+          
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 3, repeat: Number.POSITIVE_INFINITY }}

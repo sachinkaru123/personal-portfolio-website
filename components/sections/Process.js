@@ -128,7 +128,7 @@ export default function Process() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24 lg:mb-32">
       {/* Header */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 30 , overflow: "hidden"}}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
         viewport={{ once: true }}
@@ -164,7 +164,7 @@ export default function Process() {
 
       {/* Engineering process timeline */}
       <motion.h3
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 20, overflow: "hidden" }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
@@ -188,7 +188,7 @@ export default function Process() {
               <div key={step.title} className="relative lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
                 {/* Node */}
                 <motion.div
-                  initial={{ scale: 0, opacity: 0 }}
+                  initial={{ scale: 0, opacity: 0, overflow: "hidden" }}
                   whileInView={{ scale: 1, opacity: 1 }}
                   transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.1 }}
                   viewport={{ once: true, margin: "-80px" }}

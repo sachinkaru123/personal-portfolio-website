@@ -252,7 +252,7 @@ export default function Projects() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 30, overflow: "hidden" }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
@@ -332,7 +332,7 @@ export default function Projects() {
                   viewport={{ once: true, margin: "-60px" }}
                   className="group flex flex-col bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/40 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
                 >
-                  {/* Preview */}
+               
                   <div className="relative overflow-hidden h-48 bg-muted">
                     {shots > 0 ? (
                       <img
@@ -350,7 +350,7 @@ export default function Projects() {
                       </div>
                     )}
 
-                    {/* Hover actions */}
+            
                     <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
                       {shots > 0 && (
                         <button
@@ -399,7 +399,6 @@ export default function Projects() {
                     )}
                   </div>
 
-                  {/* Content */}
                   <div className="flex flex-col flex-1 p-6">
                     <div className="flex items-center gap-2 mb-3 text-xs">
                       <span className="inline-flex items-center gap-1.5 font-semibold tracking-wide uppercase text-primary">
@@ -419,7 +418,7 @@ export default function Projects() {
                     </h3>
                     <p className="text-muted-foreground text-sm mb-5 leading-relaxed">{project.description}</p>
 
-                    {/* Technologies */}
+                
                     <div className="flex flex-wrap gap-2 mb-5 mt-auto">
                       {project.technologies.map((tech) => (
                         <span
@@ -431,7 +430,6 @@ export default function Projects() {
                       ))}
                     </div>
 
-                    {/* Links */}
                     <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-border">
                       {project.liveUrl && (
                         <a
