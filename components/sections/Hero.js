@@ -173,7 +173,7 @@ export default function Hero() {
                 <span>Get In Touch</span>
               </motion.a>
 
-              <motion.a
+              {/* <motion.a
                 href="/Resume/Sachin_Karunarathna_resume.pdf"
                 download="Sachin_Karunarathna_resume.pdf"
                 whileHover={{ scale: 1.05, y: -2 }}
@@ -182,7 +182,7 @@ export default function Hero() {
               >
                 <HiDownload className="w-4 h-4" />
                 <span>Resume</span>
-              </motion.a>
+              </motion.a> */}
             </motion.div>
 
             {/* Professional scroll indicator */}

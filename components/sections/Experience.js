@@ -8,7 +8,7 @@ import { formatPeriod } from "../../lib/duration"
 const experiences = [
   {
     company: "Tecnnovates",
-    logoUrl: "https://media.licdn.com/dms/image/v2/C510BAQE0pk1kj8ekFg/company-logo_200_200/company-logo_200_200/0/1630566997663?e=1787184000&v=beta&t=DcJeQVJVJLDeqjTwAm9xFRB8LozsTNM_WwDWSY59r5c",
+    logoUrl: "/companies/teccnovates.jpeg",
     period: formatPeriod("12/01/2025"),
     location: "Colombo, Western Province, Sri Lanka · Remote",
     current: true,
@@ -31,7 +31,7 @@ const experiences = [
   },
   {
     company: "TECHNOVITY FZC-LLC",
-    logoUrl: "https://media.licdn.com/dms/image/v2/D560BAQE2aYxcWksy4w/company-logo_200_200/company-logo_200_200/0/1733189609325/technovity_fzc_llc_logo?e=1787184000&v=beta&t=VDmC6IkdsPoQ2s8gENO7k9jMkm9p95YLY7UU8rAbYlY",
+    logoUrl: "/companies/tecnnovity.jpeg",
     period: formatPeriod("01/01/2025", "02/01/2026"),
     location: null,
     roles: [
@@ -56,7 +56,7 @@ const experiences = [
   },
   {
     company: "Fiverr",
-    logoUrl: "https://media.licdn.com/dms/image/v2/D4E0BAQHyYjoQyL45qA/company-logo_200_200/B4EZ.GDhzbJYAE-/0/1784660499948/fiverr_com_logo?e=1787184000&v=beta&t=sHHNZoN_vxXUIkJlZaLgpPl0SZ8h3IoysffBreIDAcM",
+    logoUrl: "/companies/fivver.jpeg",
     period: formatPeriod("03/01/2024", "02/01/2025"),
     location: "Sri Lanka · Remote",
     roles: [
@@ -81,7 +81,7 @@ const experiences = [
   },
   {
     company: "ServerClub",
-    logoUrl: "https://media.licdn.com/dms/image/v2/C560BAQH5JkNLh85k-g/company-logo_200_200/company-logo_200_200/0/1630582659211/serverclub_logo?e=1787184000&v=beta&t=Hpcw7LGC0nPvYtQPgYOo0tNlaCHqpmDc5WPuo_FNL_c",
+    logoUrl: "/companies/serverclub.jpeg",
     period: formatPeriod("08/01/2022", "12/01/2023"),
     location: "Sri Lanka",
     roles: [
