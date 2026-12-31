@@ -16,7 +16,7 @@ import { useEffect, useMemo, useState } from "react"
 import Process from "./Process"
 import CaseStudies from "./CaseStudies"
 
-const projects = [
+const defaultProjects = [
   // ── Cloud apps ────────────────────────────────────────────────────────────
   {
     id: "tecnnovault",
@@ -191,7 +191,7 @@ const categories = ["All", "Featured", "Cloud Apps", "Tools", "Websites"]
 
 const INITIAL_COUNT = 6
 
-export default function Projects() {
+export default function Projects({ projects = defaultProjects, caseStudies }) {
   const [activeCategory, setActiveCategory] = useState("All")
   const [showAll, setShowAll] = useState(false)
   const [lightbox, setLightbox] = useState(null) // { projectId, index }
@@ -200,7 +200,7 @@ export default function Projects() {
     if (activeCategory === "All") return projects
     if (activeCategory === "Featured") return projects.filter((project) => project.featured)
     return projects.filter((project) => project.category === activeCategory)
-  }, [activeCategory])
+  }, [activeCategory, projects])
 
   const visibleProjects = showAll ? filteredProjects : filteredProjects.slice(0, INITIAL_COUNT)
   const hiddenCount = filteredProjects.length - visibleProjects.length
@@ -247,7 +247,7 @@ export default function Projects() {
       <Process />
 
       {/* Featured problems & solutions */}
-      <CaseStudies />
+      <CaseStudies caseStudies={caseStudies} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}

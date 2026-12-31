@@ -9,8 +9,9 @@ import {
   HiOfficeBuilding,
   HiLightningBolt,
 } from "react-icons/hi"
+import { resolveIcon } from "../../lib/icons"
 
-const caseStudies = [
+const defaultCaseStudies = [
   {
     icon: HiLockClosed,
     tag: "Security & Platform",
@@ -69,7 +70,9 @@ const caseStudies = [
   },
 ]
 
-export default function CaseStudies() {
+export default function CaseStudies({ caseStudies = defaultCaseStudies }) {
+  const studies = caseStudies.map((study) => ({ ...study, icon: resolveIcon(study.icon) }))
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24 lg:mb-32">
       {/* Header */}
@@ -90,7 +93,7 @@ export default function CaseStudies() {
       </motion.div>
 
       <div className="space-y-8">
-        {caseStudies.map((study, index) => (
+        {studies.map((study, index) => (
           <motion.article
             key={study.title}
             initial={{ opacity: 0, y: 40 }}

@@ -11,8 +11,9 @@ import {
   HiSparkles,
   HiIdentification,
 } from "react-icons/hi"
+import { resolveIcon } from "../../lib/icons"
 
-const education = [
+const defaultEducation = [
   {
     icon: HiAcademicCap,
     logoUrl: null,
@@ -63,7 +64,7 @@ const education = [
   },
 ]
 
-const certifications = [
+const defaultCertifications = [
   {
     title: "Bachelor of Information Technology",
     issuer: "University of Moratuwa",
@@ -102,7 +103,8 @@ const certifications = [
   },
 ]
 
-export default function Education() {
+export default function Education({ education = defaultEducation, certifications = defaultCertifications }) {
+  const timeline = education.map((item) => ({ ...item, icon: resolveIcon(item.icon, HiAcademicCap) }))
   const timelineRef = useRef(null)
   const { scrollYProgress } = useScroll({
     target: timelineRef,
@@ -140,7 +142,7 @@ export default function Education() {
           />
 
           <div className="space-y-6">
-            {education.map((item, index) => (
+            {timeline.map((item, index) => (
               <div key={`${item.school}-${item.period}`} className="relative pl-14 sm:pl-20">
                 {/* Node */}
                 <motion.div

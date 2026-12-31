@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import { useSelector, useDispatch } from "react-redux"
 import { motion } from "framer-motion"
 import { HiSun, HiMoon, HiMenu, HiX } from "react-icons/hi"
@@ -12,10 +12,12 @@ const navItems = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
+  { id: "blog", label: "Blog" },
   { id: "contact", label: "Contact" },
 ]
 
-export default function Navigation() {
+export default function Navigation({ hasBlog = false }) {
+  const items = useMemo(() => navItems.filter((item) => item.id !== "blog" || hasBlog), [hasBlog])
   const { theme, isMenuOpen, activeSection } = useSelector((state) => state.ui)
   const dispatch = useDispatch()
   const [scrolled, setScrolled] = useState(false)
@@ -25,13 +27,13 @@ export default function Navigation() {
       setScrolled(window.scrollY > 50)
 
       // Update active section based on scroll position
-      const sections = navItems.map((item) => document.getElementById(item.id))
+      const sections = items.map((item) => document.getElementById(item.id))
       const scrollPosition = window.scrollY + 100
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i]
         if (section && section.offsetTop <= scrollPosition) {
-          dispatch(setActiveSection(navItems[i].id))
+          dispatch(setActiveSection(items[i].id))
           break
         }
       }
@@ -39,7 +41,7 @@ export default function Navigation() {
 
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
-  }, [dispatch])
+  }, [dispatch, items])
 
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId)
@@ -70,7 +72,7 @@ export default function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
+            {items.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
@@ -117,7 +119,7 @@ export default function Navigation() {
             className="md:hidden bg-card border-t border-border"
           >
             <div className="px-2 pt-2 pb-3 space-y-1">
-              {navItems.map((item) => (
+              {items.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
